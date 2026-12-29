@@ -1,37 +1,15 @@
-# TRADING123 - Complete
+# TRADING123 FINAL
 
-Aave V3 flash-loan arbitrage on **Arbitrum**: Uniswap V3 <-> SushiSwap V2, WETH/USDC.
-Dashboard at repo root for GitHub Pages. Scanner runs separately (GitHub Pages cannot run it).
+## Website (GitHub Pages) - this part is ready now
+Upload these 3 files to the ROOT of your GitHub repo, replacing the old ones:
+- index.html
+- app.js
+- config.js
+Then wait 2 minutes and open https://charliehughes1989.github.io/Trading/ with Ctrl+Shift+R.
+Live chart, live scans, ETH price, MetaMask connect all work straight away.
 
-> Educational software. No guarantee of profit. Arbitrage is competitive; most scans will show no opportunity after fees/gas. Start in DRY_RUN.
-
-## Upload to GitHub
-1. Unzip this file.
-2. On GitHub: New repository > name it `trading123` > Create.
-3. Upload **the contents** of the unzipped folder (not the folder itself, not node_modules, never .env).
-4. Settings > Pages > Branch: `main` / `(root)` > Save. Your dashboard will be at `https://YOURNAME.github.io/trading123/`
-
-## Run locally / on a VPS
-```bash
-npm install
-cp .env.example .env   # Windows: copy .env.example .env
-# edit .env: new hot wallet PRIVATE_KEY only, small gas funds
-npm run compile
-npm run scanner        # DRY_RUN=true by default, sends nothing
-```
-
-## Deploy contract
-```bash
-npm run deploy:sepolia    # test first
-npm run deploy:arbitrum   # real, costs gas
-```
-Then put the address in `.env` CONTRACT_ADDRESS and in `config.js`, re-upload config.js to GitHub.
-
-## Go live (only when you understand it)
-Set `DRY_RUN=false` in .env, run `npm run scanner`. Contract reverts if profit < MIN_PROFIT_ETH, so a failed arb costs gas only. Emergency stop from dashboard (owner wallet).
-
-## Files
-- index.html / app.js / config.js - MetaMask dashboard (GitHub Pages)
-- contracts/FlashArbitrage.sol - Aave V3 receiver, both directions
-- scanner/index.js - quotes both directions every block, subtracts 0.05% Aave premium + gas estimate
-- scripts/deploy.js - Sepolia / Arbitrum deploy
+## Trading (next stage, when ready)
+Website alone cannot trade automatically. You also need:
+1. contracts/FlashArbitrage.sol deployed on Arbitrum (Remix, single file, no imports)
+2. scanner/index.js running on your laptop or a free Oracle Cloud server
+Put the deployed contract address in config.js and re-upload that one file.
