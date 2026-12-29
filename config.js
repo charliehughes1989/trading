@@ -1,2 +1,1 @@
-window.TRADING123={contractAddress:"",chainId:42161,chainName:"Arbitrum One"};
-// After deploying, paste your contract address between the quotes above.
+window.TRADING123={contractAddress:"",rpc:"https://arb1.arbitrum.io/rpc",tradeSizeEth:"1",minProfitEth:"0.001"};

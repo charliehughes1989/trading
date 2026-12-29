@@ -1,0 +1,1 @@
+1) Upload index.html, app.js, config.js to GitHub (replace old ones). Do NOT upload FlashArbitrage.sol to GitHub Pages root if you don't want to - it's for Remix.\n2) Wait 2 mins, refresh your site. You should see live chart + scans.\n3) Then follow the Remix steps in chat to deploy FlashArbitrage.sol.\n
