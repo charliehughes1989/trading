@@ -32,9 +32,9 @@ async function loadTrades(){
  try{const c=new ethers.Contract(cfg.contractAddress,["event ArbitrageExecuted(address asset,uint256 amount,uint256 profit,uint8 direction)","function tradingEnabled() view returns(bool)"],provider);
  document.getElementById("status").textContent=(await c.tradingEnabled())?"Trading enabled":"PAUSED";
  const ev=await c.queryFilter(c.filters.ArbitrageExecuted(),-50000);
- document.getElementById("trades").innerHTML=ev.length?ev.slice(-10).reverse().map(e=>`Block ${e.blockNumber} - profit ${ethers.formatEther(e.args.profit)} ETH - <a style="color:#f6851b" href="https://arbiscan.io/tx/${e.transactionHash}" target="_blank">view tx</a>`).join("<br>"):"Contract connected. No trades yet - they will appear here live.";
+ (document.getElementById("trades")||{innerHTML:"",textContent:""}).innerHTML=ev.length?ev.slice(-10).reverse().map(e=>`Block ${e.blockNumber} - profit ${ethers.formatEther(e.args.profit)} ETH - <a style="color:#f6851b" href="https://arbiscan.io/tx/${e.transactionHash}" target="_blank">view tx</a>`).join("<br>"):"Contract connected. No trades yet - they will appear here live.";
  c.on("ArbitrageExecuted",()=>loadTrades());
- }catch(e){document.getElementById("trades").textContent="Could not load trades. Check contract address in config.js.";}
+ }catch(e){(document.getElementById("trades")||{innerHTML:"",textContent:""}).textContent="Could not load trades. Check contract address in config.js.";}
 }
 loadTrades();
 let signer;
